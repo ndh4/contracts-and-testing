@@ -51,7 +51,7 @@
    (benchmark-name)))
 
 (define (sourcecode-dir)
-  (build-path (benchmark-dir) "original"))
+  (benchmark-src-dir (benchmark-dir)))
 
 (define (output-dir)
   (build-path (benchmark-dir) "rand-tests"))

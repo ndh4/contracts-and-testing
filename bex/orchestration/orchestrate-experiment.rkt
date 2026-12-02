@@ -4,11 +4,12 @@
 
 (define-runtime-path status-file "../../../experiment-status.txt")
 
-(with-configuration [zythos-local/one-job-per-mutant
+(with-configuration [nathaniel
                      teco]
-  #:contract-levels max types none
-  #:test-types "rand" "hand"
-  #:only kcfa abm_test
+  #:contract-levels max
+  #:test-types "hand"
+  #:contract-shape "providectc"
+  #:only snake
   #:status-in status-file
   #:manual-outcome-recording
   (run-mode teco-prime #:record-outcomes))

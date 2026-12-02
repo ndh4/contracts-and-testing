@@ -21,7 +21,7 @@
   (build-path (benchmark-dir) (format "wiretap-~a-results" level)))
 
 (define (sourcecode-dir)
-  (build-path (benchmark-dir) "original"))
+  (benchmark-src-dir (benchmark-dir)))
 
 (define (output-dir)
   (build-path (benchmark-dir) (format "rand_~a-tests" level)))

@@ -4,22 +4,9 @@
          "enumerate-random-tests-v2.rkt"
          "path-utils.rkt")
 
-(provide (contract-out
-          [split-up-all-benchmarks!
-           (->i ([gtp-benchmarks-dir path-to-existant-directory?]
-                 [benchmarks (gtp-benchmarks-dir)
-                             (listof (and/c string?)
-                                     (λ (bench)
-                                       (path-to-existant-directory?
-                                        (benchmark-src-dir (benchmark-dir gtp-benchmarks-dir bench)))))])
-                [result any/c])]))
-
 ;; path helpers (specific to gtp-benchmarks directory structure)
 (define (benchmark-dir gtp-benchmarks-dir bench)
   (build-path gtp-benchmarks-dir "benchmarks" bench))
-
-(define (benchmark-src-dir bench-dir)
-  (build-path bench-dir "original"))
 
 (define (benchmark-test-dir bench-dir)
   (build-path bench-dir "hand-tests"))
@@ -27,7 +14,20 @@
 (define (benchmark-nontest-dir bench-dir)
   (build-path bench-dir "untyped"))
 
-(define (split-up-all-benchmarks! gtp-benchmarks-dir benchmarks)
+(define/contract (split-up-all-benchmarks! gtp-benchmarks-dir benchmarks)
+   (->i ([gtp-benchmarks-dir path-to-existant-directory?]
+         [benchmarks (gtp-benchmarks-dir)
+                     (listof (and/c
+                               string?
+                               (flat-named-contract
+                                 'benchmark-with-providectc-and-definectc?
+                                 (λ (bench)
+                                   (and
+                                     (path-to-existant-directory?
+                                      (build-path (benchmark-dir gtp-benchmarks-dir bench) "original-providectc"))
+                                     (path-to-existant-directory?
+                                      (build-path (benchmark-dir gtp-benchmarks-dir bench) "original-definectc")))))))])
+        [result any/c])
   (define bench-dirs (map ((curry benchmark-dir) gtp-benchmarks-dir) benchmarks))
   (for ([bench-dir bench-dirs])
     (printf "Splitting up code in ~a\n" bench-dir)
@@ -48,6 +48,10 @@
                  path
                  "Path to gtp-benchmarks repository. Mandatory."
                  (gtp-benchmarks-dir path)]
+                [("--contract-shape")
+                 shape
+                 "Shape of contract checks (\"providectc\" or \"definectc\")"
+                 (contract-shape shape)]
                 #:args benchmarks-to-split-up
                 (benchmarks benchmarks-to-split-up))
   (split-up-all-benchmarks! (gtp-benchmarks-dir) (benchmarks))

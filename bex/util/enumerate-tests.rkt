@@ -17,7 +17,9 @@
          (struct-out test)
          create-dir-if-not-exists!
          sanitize-table-name
-         add-entry!)
+         add-entry!
+         contract-shape
+         benchmark-src-dir)
 
 (struct target-file [name info] #:prefab)
 (struct context [predecessor datum info] #:prefab)
@@ -26,6 +28,14 @@
 (define (printr x)
   (printf ": ~a~n" x)
   x)
+
+(define contract-shape (make-parameter #f))
+
+(define/contract (benchmark-src-dir bench-dir)
+  (->i ([bench-dir path-string?])
+       #:pre () (not (not (contract-shape)))
+       [result () path-string?])
+  (build-path bench-dir (format "original-~a" (contract-shape))))
 
 (define (make-db! path mod-name)
   (define dbc (sqlite3-connect #:database path #:mode 'create))

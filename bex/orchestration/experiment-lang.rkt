@@ -105,6 +105,7 @@
 (define-simple-macro (with-configuration [host configuration]
                        {~seq #:contract-levels contract-level:ctc-setting ...}
                        {~seq #:test-types test-type ...}
+                       {~seq #:contract-shape contract-shape}
                        {~alt
                         {~optional {~seq #:status-in status-file-path}}
                         {~optional {~and #:skip-setup skip-setup-kw}}
@@ -125,6 +126,7 @@
                                                the-setup-config
                                                #:benchmark-names (list benchmark-name ...)
                                                #:skip-recompile? (skip-recompile?)
+                                               #:contract-shape contract-shape
                                                (handle-host-update-failure! the-experiment-id)))
   #:with [ctc-level ...] #'('contract-level.sym ...)
   (module+ main
