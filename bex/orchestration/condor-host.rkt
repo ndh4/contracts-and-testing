@@ -52,7 +52,7 @@
       (match condor-dump
         [(regexp "-- Schedd: peroni.cs.northwestern.edu")
          (define raw-info
-           (regexp-match* @pregexp{([1_])\s+[1_]\s+1 (\d{7}\.0)}
+           (regexp-match* @pregexp{([1_])\s+[1_]\s+1 (\d+\.0)}
                           condor-dump
                           #:match-select rest))
          (define all-jobs

@@ -67,7 +67,7 @@
             (set! cached-output
                   (and (regexp-match? "-- Schedd: peroni.cs.northwestern.edu" condor-dump)
                        (map first
-                            (regexp-match* @pregexp{[1_]\s+[1_]\s+1 (\d{7}\.0)}
+                            (regexp-match* @pregexp{[1_]\s+[1_]\s+1 (\d+\.0)}
                                            condor-dump
                                            #:match-select rest))))
             cached-output]
