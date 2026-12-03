@@ -358,6 +358,7 @@
                       setup-config-name ; assumed to be in bex/setup/
                       #:skip-recompile? skip-recompile?
                       #:benchmark-names benchmark-names
+                      #:contract-shape contract-shape
                       [handle-failure! (λ (reason)
                                          (raise-user-error 'update-host! reason))])
   (define host-repo-path
@@ -377,7 +378,8 @@
                              (if skip-recompile? "Skipping recompilation..." "Recompiling...")
                              "Checking status:"
                              "Enumerating tests in benchmarks..."
-                             "Copying state of benchmarks under test..."))]
+                             "Copying state of benchmarks under test..."
+                             "Copying orch file..."))]
         [cmd (in-list
               (list
                @~a{
@@ -404,7 +406,7 @@
                    }
                @~a{
                    cd '@host-benchmarks-path' && @;
-                   @(get-field host-racket-path a-host) -l bex/util/enumerate-tests-for-benchmarks.rkt -- --gtp-benchmarks-dir . @(string-join benchmark-names) && @;
+                   @(get-field host-racket-path a-host) -l bex/util/enumerate-tests-for-benchmarks.rkt -- --contract-shape '@contract-shape' --gtp-benchmarks-dir . @(string-join benchmark-names) && @;
                    echo "Done."
                    }
                @~a{
@@ -414,6 +416,10 @@
                    do
                       cp -r @|host-benchmarks-path|/benchmarks/$benchmark ./snapshot/$benchmark
                    done
+                   echo "Done."
+               }
+               @~a{
+                   cp @|host-repo-path|/bex/orchestration/orchestrate-experiment.rkt @(current-experiment-dir)/snapshot/orchestrate-experiment.rkt
                    echo "Done."
                }))])
     (displayln step)
