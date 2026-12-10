@@ -63,8 +63,6 @@
 
 (define scenario-samples-per-mutant 100)
 
-;; FIXME these should not need to be commented out, but currently db-setup does
-;; not respect #:only
 (define experiment-benchmarks '("abm_test"
                                  "dungeon"
                                  "forth"
@@ -74,6 +72,7 @@
                                  "sieve"
                                  "snake"
                                  "snake_plus"
+                                 "xmanage"
                                 #;"telegram"
                                 #;"bazaar"
                                 #;"quirkle"
