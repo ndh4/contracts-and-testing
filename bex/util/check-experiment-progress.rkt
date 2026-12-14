@@ -95,21 +95,14 @@
       (query-value
        dbc
        (format
-        "SELECT COUNT(*) FROM ~a WHERE ~a AND test_type=$1"
+        "SELECT COUNT(*) FROM ~a WHERE (~a) AND test_type=$1"
         table-name
         (configuration-string-matches ctc-level))
         test-type)
       0))
 
-;; FIXME this will break if dbc is not a connection. A better approach would be
-;; have a db setup function that returns a set of functions to modify the db,
-;; but never actually hand the user control of the db
 (define/contract (check-progress-percentage/dbc dbc bench-name ctc-level test-type all-mutant*tests)
   (connection? string? (or/c "max" "types" "none") string? number? . -> . (and/c real? (not/c negative?) (<=/c 1)))
-  ;; GROSS HACK there should really be a global enumeration of the configs that
-  ;; will run for a given experiment. As it stands, adding a config in
-  ;; experiment-manager does not get reflected here, so we will get progress
-  ;; values greater than 1
   (/ (num-rows dbc bench-name ctc-level test-type)
      all-mutant*tests))
 
