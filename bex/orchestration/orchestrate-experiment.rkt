@@ -7,9 +7,9 @@
 (with-configuration [nathaniel
                      teco]
   #:contract-levels max
-  #:test-types "hand"
-  #:contract-shape "providectc"
-  #:only snake
+  #:test-types "rand" "hand"
+  #:contract-shape "definectc"
+  #:only xmanage
   #:status-in status-file
   #:manual-outcome-recording
   (run-mode teco-prime #:record-outcomes))
